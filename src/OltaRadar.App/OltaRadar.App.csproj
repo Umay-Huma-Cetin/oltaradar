@@ -11,8 +11,13 @@
     <RootNamespace>OltaRadar.App</RootNamespace>
     <Authors>Umay Hüma Çetin</Authors>
     <Product>OltaRadar</Product>
+    <ApplicationIcon>oltaradar.ico</ApplicationIcon>
     <Title>OltaRadar - Oltalama Tespit ve Önceliklendirme Sistemi</Title>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="oltaradar.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\OltaRadar.ML\OltaRadar.ML.csproj" />
