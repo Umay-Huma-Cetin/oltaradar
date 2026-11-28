@@ -1,7 +1,7 @@
 namespace OltaRadar.Core;
 
 /// <summary>
-/// İstihbarat analizindeki tahmin dili. Bir değerlendirme iki ayrı soruyu yanıtlar:
+/// Risk değerlendirmesindeki tahmin dili. Bir değerlendirme iki ayrı soruyu yanıtlar:
 ///
 ///  1) Olasılık: Bu bağlantının oltalama olma ihtimali ne? Çıplak yüzde yerine standart ifadeler kullanılır;
 ///     her ifadenin karşılık geldiği aralık sabittir, böylece "muhtemel" herkes için aynı anlama gelir.
