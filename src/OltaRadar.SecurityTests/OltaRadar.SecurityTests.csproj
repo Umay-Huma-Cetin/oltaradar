@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <RollForward>Major</RollForward>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Authors>Umay Hüma Çetin</Authors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OltaRadar.Security\OltaRadar.Security.csproj" />
+    <ProjectReference Include="..\OltaRadar.Core\OltaRadar.Core.csproj" />
+  </ItemGroup>
+
+</Project>

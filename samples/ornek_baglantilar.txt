@@ -1,0 +1,40 @@
+# OltaRadar örnek bağlantı listesi
+# Aşağıdaki şüpheli adresler eğitim amaçlı UYDURMA örneklerdir; gerçek sitelere ait değildir.
+# Sistem bağlantıları açmaz, yalnızca metin olarak inceler.
+
+# --- Meşru adresler ---
+https://www.turkiye.gov.tr/
+https://giris.turkiye.gov.tr/Giris/
+https://www.ziraatbank.com.tr/tr/bireysel
+https://www.trendyol.com/sepet
+https://ivd.gib.gov.tr/
+https://www.firat.edu.tr/tr
+https://github.com/
+https://www.hepsiburada.com/kampanyalar
+
+# --- Şüpheli adresler (uydurma) ---
+http://turkiye-gov-tr.edevlet-dogrulama.xyz/giris/tc-kimlik
+https://edevlet-iade-basvuru.online/sgk/odeme?ref=sms
+http://185.243.11.27/ziraat/internet-subesi/giris.php
+https://garanfibbva-musteri.com/hesap/dogrula
+https://www.z1raatbank-guvenli.top/login
+https://ptt-kargo-teslimat-ucreti.site/odeme/kart
+http://secure-login.account-verify.hesap.click/akbank/sifre-yenile
+https://bit.ly/3kargo-takip
+https://hepsiburada-cekilis-hediye.shop/kampanya/odul
+http://update-apple-id.icloud-support.info/verify?redirect=https://apple.com
+https://xn--trkiye-3ya.com/edevlet/giris
+http://drive-docs.ornekdepo.ru/fatura_2026.zip
+https://login.microsoftonline.ornek-ofis365.live/oauth2/authorize
+http://kgm-hgs-ceza-odeme.icu/borc-sorgula?plaka=34
+
+# --- İleri teknikler (uydurma) ---
+https://zіraatbank.com.tr/giris
+https://www.turkiye.gov.tr.giris-yap.site/
+http://3232235777/akbank/login
+https://edevlet-iade.xyz/odeme?tc=10000000146&tel=05321234567
+
+# --- USOM listesinde kayıtlı GERÇEK zararlı adresler (kesinlikle açmayın; yalnızca metin olarak deneyin) ---
+http://hgs-ptt-gov-tr.digital/odeme
+https://mobil-bireysel-extra-tr.site/giris
+https://tuvturk-w.digital/randevu

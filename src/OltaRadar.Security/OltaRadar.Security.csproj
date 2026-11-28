@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>OltaRadar.Security</RootNamespace>
+    <Authors>Umay Hüma Çetin</Authors>
+    <Product>OltaRadar</Product>
+    <Description>Şifreli ve değiştirilemez denetim kaydı, yönetici erişimi ve girdi güvenliği. Yalnızca .NET'in kendi kriptografi kütüphanelerini kullanır.</Description>
+  </PropertyGroup>
+
+</Project>

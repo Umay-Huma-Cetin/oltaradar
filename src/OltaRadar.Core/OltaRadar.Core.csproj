@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>OltaRadar.Core</RootNamespace>
+    <Authors>Umay Hüma Çetin</Authors>
+    <Product>OltaRadar</Product>
+    <Description>Oltalama bağlantılarını metin olarak analiz eden özellik çıkarımı ve gerekçe motoru.</Description>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <RollForward>Major</RollForward>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>OltaRadar</AssemblyName>
+    <RootNamespace>OltaRadar.App</RootNamespace>
+    <Authors>Umay Hüma Çetin</Authors>
+    <Product>OltaRadar</Product>
+    <Title>OltaRadar - Oltalama Tespit ve Önceliklendirme Sistemi</Title>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OltaRadar.ML\OltaRadar.ML.csproj" />
+    <ProjectReference Include="..\OltaRadar.Security\OltaRadar.Security.csproj" />
+  </ItemGroup>
+
+</Project>

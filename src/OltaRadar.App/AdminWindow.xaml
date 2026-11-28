@@ -1,0 +1,263 @@
+<Window x:Class="OltaRadar.App.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="OltaRadar · Yönetici Paneli"
+        Width="1200" Height="760" MinWidth="980" MinHeight="600"
+        Background="{StaticResource Bg}" Foreground="{StaticResource Text}" FontFamily="Segoe UI"
+        WindowStartupLocation="CenterOwner" Loaded="Window_Loaded">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Yönetici Paneli" FontSize="22" FontWeight="Bold"/>
+                <TextBlock x:Name="SessionText" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,2,0,0"/>
+            </StackPanel>
+            <TextBlock Grid.Column="1" Text="Pencere kapandığında oturum sona erer." Foreground="{StaticResource Muted}"
+                       FontSize="12" VerticalAlignment="Center"/>
+        </Grid>
+
+        <TabControl Grid.Row="1" Background="{StaticResource Bg}" BorderThickness="0" Padding="0,14,0,0">
+
+            <!-- ============ DENETİM KAYITLARI ============ -->
+            <TabItem Header="Denetim Kayıtları">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border x:Name="IntegrityBanner" CornerRadius="8" Padding="14,10" Margin="0,0,0,12" BorderThickness="1">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="IntegritySymbol" FontSize="16" FontWeight="Bold" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="IntegrityText" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Grid Grid.Row="1" Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ComboBox x:Name="TypeFilter" SelectionChanged="Filter_Changed" Padding="8,6" FontSize="13" Foreground="#111827"/>
+                        <TextBox x:Name="SearchBox" Grid.Column="1" Margin="10,0,0,0" FontSize="13" TextChanged="Filter_Changed"
+                                 ToolTip="Kullanıcı, bilgisayar veya ayrıntı içinde ara"/>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
+                            <Button Content="Yenile" Style="{StaticResource GhostButton}" Click="Refresh_Click"/>
+                            <Button Content="Dışa Aktar (CSV)" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Click="ExportLogs_Click"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <DataGrid Grid.Row="2" x:Name="LogGrid" SelectionChanged="LogGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#" Binding="{Binding Seq}" Width="60"/>
+                            <DataGridTextColumn Header="ZAMAN" Binding="{Binding LocalTime}" Width="150"/>
+                            <DataGridTextColumn Header="OLAY" Binding="{Binding TypeText}" Width="190"/>
+                            <DataGridTextColumn Header="KULLANICI" Binding="{Binding User}" Width="120"/>
+                            <DataGridTextColumn Header="BİLGİSAYAR" Binding="{Binding Machine}" Width="130"/>
+                            <DataGridTextColumn Header="AYRINTI" Binding="{Binding Summary}" Width="*">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Row="3" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="14,10" MaxHeight="150">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <TextBox x:Name="DetailText" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent"
+                                     FontSize="12" Text="Ayrıntısını görmek için bir kayıt seçin."/>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- ============ TEHDİT ÖZETİ ============ -->
+            <TabItem Header="Tehdit Özeti">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,0,0,12"
+                               Text="Tekil bağlantılar yerine kampanyalar: tehlikeli bulunan bağlantılar hedef aldıkları kuruma göre gruplanır. Aynı kurumu hedef alan çok sayıda farklı alan adı, organize bir kampanyaya işaret eder. Kişisel veriler kayıtlarda maskelenmiştir."/>
+
+                    <Grid Grid.Row="1" Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="ThreatInfo" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button Content="STIX 2.1 Olarak Paylaş (TLP:AMBER)" Style="{StaticResource PrimaryButton}" Click="ExportStix_Click"
+                                    ToolTip="Tehdit bilgisi paylaşım standardı. MISP, OpenCTI ve güvenlik duvarları doğrudan içe alabilir."/>
+                            <Button Content="Engelleme Listesi" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Click="ExportBlocklist_Click"
+                                    ToolTip="Güvenlik duvarı veya DNS filtresi için alan adı listesi"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <DataGrid Grid.Row="2" x:Name="ThreatGrid">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="HEDEF ALINAN KURUM" Binding="{Binding Target}" Width="170"/>
+                            <DataGridTextColumn Header="BAĞLANTI" Binding="{Binding UrlCount}" Width="90"/>
+                            <DataGridTextColumn Header="ALAN ADI" Binding="{Binding DomainCount}" Width="90"/>
+                            <DataGridTextColumn Header="İLK GÖRÜLME" Binding="{Binding FirstSeen}" Width="140"/>
+                            <DataGridTextColumn Header="SON GÖRÜLME" Binding="{Binding LastSeen}" Width="140"/>
+                            <DataGridTextColumn Header="ALAN ADLARI (ZARARSIZLAŞTIRILMIŞ)" Binding="{Binding Domains}" Width="*">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontFamily" Value="Consolas"/>
+                                        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- ============ MODEL VE EŞİK ============ -->
+            <TabItem Header="Model ve Eşik">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="ALARM EŞİĞİ" Style="{StaticResource Caption}"/>
+                                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,0,0,12"
+                                           Text="Eşik düştükçe daha az oltalama kaçar ama kullanıcıların önüne daha çok yanlış alarm gelir. Değişiklik kaydedilir ve denetim kaydına işlenir."/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Slider x:Name="ThresholdSlider" Minimum="0.05" Maximum="0.95" TickFrequency="0.05"
+                                            IsSnapToTickEnabled="True" ValueChanged="ThresholdSlider_ValueChanged" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" x:Name="ThresholdText" FontSize="22" FontWeight="Bold" HorizontalAlignment="Right"/>
+                                    <Button Grid.Column="2" x:Name="SaveThresholdButton" Content="Uygula" Style="{StaticResource PrimaryButton}"
+                                            Margin="16,0,0,0" Click="SaveThreshold_Click" IsEnabled="False"/>
+                                </Grid>
+                                <UniformGrid Columns="3" Margin="0,16,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="YAKALANAN OLTALAMA" Style="{StaticResource Caption}"/>
+                                        <TextBlock x:Name="TradeRecall" Text="-" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource Accent}"/>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="1000 MEŞRU BAĞLANTIDA YANLIŞ ALARM" Style="{StaticResource Caption}"/>
+                                        <TextBlock x:Name="TradeFalseAlarm" Text="-" FontSize="22" FontWeight="SemiBold" Foreground="#FB923C"/>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="1000 OLTALAMADA KAÇAN" Style="{StaticResource Caption}"/>
+                                        <TextBlock x:Name="TradeMissed" Text="-" FontSize="22" FontWeight="SemiBold" Foreground="#F87171"/>
+                                    </StackPanel>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource Card}" Margin="0,0,14,0">
+                                <StackPanel>
+                                    <TextBlock Text="MODEL" Style="{StaticResource Caption}"/>
+                                    <TextBlock x:Name="ModelStatusText" TextWrapping="Wrap" FontSize="13" Margin="0,0,0,10"/>
+                                    <Button x:Name="ApproveModelButton" Content="Modeli Onayla" Style="{StaticResource PrimaryButton}"
+                                            HorizontalAlignment="Left" Margin="0,0,0,12" Visibility="Collapsed" Click="ApproveModel_Click"/>
+                                    <TextBlock x:Name="MetricsText" FontFamily="Consolas" FontSize="13" LineHeight="22" TextWrapping="Wrap"
+                                               Text="Model raporu bulunamadı."/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="MODELİN EN ÇOK DAYANDIĞI ÖZELLİKLER" Style="{StaticResource Caption}"/>
+                                    <ItemsControl x:Name="FeatureList" Margin="0,6,0,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,0,0,7">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="210"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Name}" FontSize="12" VerticalAlignment="Center"/>
+                                                    <Border Grid.Column="1" Background="{StaticResource Accent}" Height="10" CornerRadius="3"
+                                                            HorizontalAlignment="Left" Width="{Binding BarWidth}"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ============ GÜVENLİK ============ -->
+            <TabItem Header="Güvenlik">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="KORUMA KATMANLARI" Style="{StaticResource Caption}"/>
+                                <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="21" Margin="0,4,0,0">
+                                    <Run FontWeight="SemiBold">Şifreli kayıt.</Run> Her olay ayrı bir AES-256-GCM anahtarıyla şifrelenir; anahtar RSA-3072 ortak anahtarına sarılır. Uygulama kayıt yazabilir ama okuyamaz.<LineBreak/>
+                                    <Run FontWeight="SemiBold">Değiştirilemez zincir.</Run> Her kayıt bir öncekinin SHA-256 özetini taşır. Silme, ekleme veya değiştirme bu panelde uyarı olarak görünür.<LineBreak/>
+                                    <Run FontWeight="SemiBold">Yönetici anahtarı.</Run> Özel anahtar yönetici şifresiyle (PBKDF2, 600.000 tur) kilitlidir. 5 hatalı denemede giriş kilitlenir; süre her kilitte ikiye katlanır.<LineBreak/>
+                                    <Run FontWeight="SemiBold">İmzalı model ve ayarlar.</Run> Model ve alarm eşiği yönetici anahtarıyla imzalanır (RSA-PSS). İmzası geçersiz model hiç yüklenmez; imzasız ayar dosyası yok sayılır.<LineBreak/>
+                                    <Run FontWeight="SemiBold">Anahtar ve kayıt koruması.</Run> Anahtarın parmak izi ve kayıt zincirinin başı ayrıca kayıt defterinde tutulur. Anahtarlar silinir veya değiştirilirse uygulama açılmaz; kayıtlar topluca silinirse bu panelde görünür.<LineBreak/>
+                                    <Run FontWeight="SemiBold">Veri seti doğrulama.</Run> Model eğitilmeden önce tüm veri dosyalarının SHA-256 özetleri doğrulanır (veri zehirlemeye karşı). USOM listesi de özetiyle veya yönetici imzasıyla korunur; listeden adres silinerek bir bağlantı temiz gösterilemez.<LineBreak/>
+                                    <Run FontWeight="SemiBold">KVKK veri minimizasyonu.</Run> Bağlantılardaki TC kimlik no, telefon, e-posta, kart ve IBAN bilgileri kayda, rapora ve paylaşıma geçmeden maskelenir.<LineBreak/>
+                                    <Run FontWeight="SemiBold">Güvenli paylaşım.</Run> Raporlarda tehlikeli bağlantılar zararsızlaştırılır (hxxp://ornek[.]com). Tehdit paylaşımı STIX 2.1 standardında ve TLP:AMBER işaretiyle yapılır.<LineBreak/>
+                                    <Run FontWeight="SemiBold">Girdi güvenliği.</Run> Bağlantılar hiçbir zaman açılmaz. Gizli yön karakterleri temizlenir, uzunluk ve dosya boyutu sınırlanır, CSV raporlarında formül enjeksiyonu engellenir.
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="ULUSAL TEHDİT İSTİHBARATI (USOM)" Style="{StaticResource Caption}"/>
+                                <TextBlock x:Name="UsomStatusText" TextWrapping="Wrap" FontSize="13" Margin="0,0,0,8"/>
+                                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,0,0,12"
+                                           Text="USOM listesindeki adresler tahmin değil, kayıtlı tespit olarak işaretlenir. Güncel liste siberguvenlik.gov.tr'den alınıp buradan yüklenebilir; yüklenen liste yönetici anahtarıyla imzalanır, sonradan değiştirilirse kullanılmaz."/>
+                                <Button Content="USOM Listesini Güncelle" Style="{StaticResource GhostButton}" HorizontalAlignment="Left" Click="ImportUsom_Click"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="DOSYA KONUMLARI" Style="{StaticResource Caption}"/>
+                                <TextBox x:Name="PathsText" IsReadOnly="True" BorderThickness="0" Background="Transparent" FontSize="12" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="YÖNETİCİ ŞİFRESİ" Style="{StaticResource Caption}"/>
+                                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,0,0,12"
+                                           Text="Şifreyi değiştirmek mevcut kayıtları etkilemez; hepsi yeni şifreyle okunmaya devam eder."/>
+                                <Button Content="Şifreyi Değiştir" Style="{StaticResource GhostButton}" HorizontalAlignment="Left" Click="ChangePassword_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
