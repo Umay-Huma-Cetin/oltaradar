@@ -233,7 +233,7 @@
 
                         <Border Style="{StaticResource Card}" Margin="0,0,0,14">
                             <StackPanel>
-                                <TextBlock Text="ULUSAL TEHDİT İSTİHBARATI (USOM)" Style="{StaticResource Caption}"/>
+                                <TextBlock Text="ULUSAL ZARARLI BAĞLANTI LİSTESİ (USOM)" Style="{StaticResource Caption}"/>
                                 <TextBlock x:Name="UsomStatusText" TextWrapping="Wrap" FontSize="13" Margin="0,0,0,8"/>
                                 <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,0,0,12"
                                            Text="USOM listesindeki adresler tahmin değil, kayıtlı tespit olarak işaretlenir. Güncel liste siberguvenlik.gov.tr'den alınıp buradan yüklenebilir; yüklenen liste yönetici anahtarıyla imzalanır, sonradan değiştirilirse kullanılmaz."/>
